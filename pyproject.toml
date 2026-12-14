@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-forecasting-demo"
+version = "5.0.0"
+description = "A causal industrial load forecasting demonstration on synthetic data"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.1,<3",
+    "pandas>=2.2,<3",
+    "scikit-learn>=1.6,<2",
+    "lightgbm>=4.6,<5",
+    "matplotlib>=3.9,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+notebook = ["ipykernel>=6.29,<8", "nbconvert>=7.16,<8"]
+neural = ["tensorflow-cpu>=2.21,<2.23"]
+
+[project.scripts]
+forecast-demo = "industrial_forecasting.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
